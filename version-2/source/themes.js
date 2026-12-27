@@ -60,7 +60,8 @@ function artOf(t,n,topics){
   /* نمادهای کوچک در فاصله‌ها، نمادهای بزرگ روی ایستگاه‌ها */
   const dark=T.id==='crime'||T.id==='space'||T.id==='sea'||T.id==='time';
   /* هر زیرموضوع یک بار با نماد خودش می‌آید، بعد وسیله‌های تم و دوباره نمادها */
-  const seq=[...tp.map(k=>ICON[T.id][k]),...PROPS[T.id]];
+  const late=T.id==='crime'&&tp.length===B?1:0; /* نماد موضوع هفتم آخر می‌آید تا نقشه‌های چاپ‌شدهٔ قبلی عوض نشوند */
+  const seq=[...tp.slice(0,tp.length-late).map(k=>ICON[T.id][k]),...PROPS[T.id],...(late?[ICON[T.id][B-1]]:[])];
   L.forEach(([x,y],i)=>{const big={space:1.45,art:1.5,crime:1.45,geo:1.35,myth:1.5,food:1.4,sea:1.5}[T.id]||1.7;
     o+=PLATE[T.id](x,y,i)+g(x,y+({crime:80,geo:76,food:78,sea:80,space:76}[T.id]||88),big,seq[i%seq.length]);
     if(n<5)o+=g(x+(i%2?-160:160),y+(y<400?165:-130),.85,seq[(i+n)%seq.length])});

@@ -145,6 +145,7 @@ function prep(s,seed){
   const r=rng(seed*31+7),q={kind:s.k,topic:s.tp,ask:s.ask,fact:s.f,hints:s.h,src:s};
   const mixUp=n=>{const id=Array.from({length:n},(_,i)=>i);let o,t=0;do o=shuffle(r,id);while(o.every((x,i)=>x===i)&&++t<9);return o};
   if(s.k==='choice'){q.opts=s.opts;q.a=s.a1;q.clues=s.cl;q.art=s.art;q.oa=s.oa}
+  if(s.k==='pad'){q.art=s.art;q.keys=s.keys;q.ans=s.ans;q.dir=s.dir;q.wh=s.wh;q.flip=s.flip;q.ok=s.ans.map(c=>s.keys.indexOf(c))}
   if(s.k==='pin'){q.a=s.a1;q.P=s.P;q.map=s.map}
   if(s.k==='order'){q.clues=s.cl;const o=mixUp(s.it.length);q.opts=o.map(i=>s.it[i]);q.ok=s.it.map((_,i)=>o.indexOf(i));q.ia=s.ia&&(i=>s.ia(o[i]));q.sk=s.sk;q.hints??=[`اول «${s.it[0]}» است.`,`آخر «${s.it[s.it.length-1]}» است.`,`دوم «${s.it[1]}» است.`]}
   if(s.k==='match'){const o=mixUp(s.pr.length);q.L=s.pr.map(p=>p[0]);q.R=o.map(i=>s.pr[i][1]);q.ok=s.pr.map((_,i)=>o.indexOf(i));q.la=s.la;q.hints??=['اول سراغ موردی برو که مطمئنی.',`«${s.pr[0][0]}» با «${s.pr[0][1]}» جور است.`,`«${s.pr[2][0]}» با «${s.pr[2][1]}» جور است.`]}

@@ -142,12 +142,19 @@ const SW={سبز:'#2f8a4a',سفید:'#fdfdfa',قرمز:'#c9302c',سیاه:'#1717
 const dotsOf=s=>`<span class="rh">${[...s].map(c=>c==='1'?'<i class="b"></i>':'<i class="r"></i>').join('')}</span>`;
 function pinMap(q){const w=q.map==='w',vb=w?[0,8,360,142]:[-10,-10,380,350];
   return`<div class="pmap ${w?'':'ir'}" style="aspect-ratio:${vb[2]}/${vb[3]}"><svg viewBox="${vb.join(' ')}" aria-hidden="true">${w?`<path d="${LANDP}" fill-rule="evenodd" class="ld"/>`:`<path d="${IRANP}" class="ld"/>`}</svg>${q.P.map((p,i)=>{const[x,y]=(w?ll:il)(p[1],p[2]);return`<button class="pn" data-o="${i}" style="left:${((x-vb[0])/vb[2]*100).toFixed(1)}%;top:${((y-vb[1])/vb[3]*100).toFixed(1)}%" aria-label="سنجاق ${fa(i+1)}"><span>${fa(i+1)}</span></button>`}).join('')}</div>`}
+/* چرخ رمز: حلقهٔ بیرونی حرف‌ها ثابت، حلقهٔ درونی عددها چرخان */
+const wheelSVG=({L,N})=>{const at=(i,r)=>{const a=i*Math.PI/6;return[(150+r*Math.sin(a)).toFixed(1),(150-r*Math.cos(a)).toFixed(1)]},ln=(r1,r2)=>L.map((_,i)=>{const[x,y]=at(i+.5,r1),[X,Y]=at(i+.5,r2);return`M${x} ${y}L${X} ${Y}`}).join(''),tx=(A,r)=>A.map((c,i)=>{const[x,y]=at(i,r);return`<text x="${x}" y="${y}" dy=".36em" text-anchor="middle">${c}</text>`}).join('');
+  return`<svg viewBox="0 0 300 300" role="img" aria-label="چرخ رمز با دوازده حرف و دوازده عدد"><circle cx="150" cy="150" r="146" fill="#3d4b57"/><path d="${ln(100,146)}" stroke="#26323a" stroke-width="3"/><g fill="#fff">${tx(L,122)}</g><g class="in"><circle cx="150" cy="150" r="98" fill="#d6a63c"/><path d="${ln(50,98)}" stroke="#8a6212" stroke-width="3"/><g fill="#2b2018">${tx(N,75)}</g></g><circle cx="150" cy="150" r="44" fill="#26323a"/><circle cx="150" cy="150" r="12" fill="#d6a63c"/></svg>`};
 function qHTML(q,{print=false}={}){
   let h='';const k=q.kind,op=(o,i,x='')=>`<button class="op" data-o="${i}"><i class="no">${fa(i+1)}</i>${x}<span>${esc(o)}</span></button>`;
   if(q.art)h+=`<div class="qart">${q.art()}</div>`;
   if(q.clues)h+=`<ul class="clues">${q.clues.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`;
   h+=`<p class="ask">${esc(q.ask)}</p>`;
   if(k==='choice')h+=`<div class="ops ${q.oa?'pic':''} ${q.lie?'long':''}" style="--n:${q.opts.length}">${q.opts.map((o,i)=>op(o,i,q.oa?`<span class="oa">${q.oa(i)}</span>`:'')).join('')}</div>`;
+  if(k==='pad'){const n=q.keys.length,dg=/[0-9۰-۹]/.test(q.keys[0]);
+    if(q.wh)h+=`<div class="wheel">${wheelSVG(q.wh)}<div class="tools"><button class="mini" data-w="1">چرخش به راست</button><button class="mini" data-w="-1">چرخش به چپ</button></div></div>`;
+    if(q.flip&&!print)h+='<div class="tools"><button class="mini" data-flip aria-pressed="false">وارونه کن</button></div>';
+    h+=`<div class="safe"><svg class="lk0" viewBox="0 0 40 40" aria-hidden="true"><path class="sh" d="M11 19V12a9 9 0 0 1 18 0V19" fill="none" stroke="#c9d3da" stroke-width="5"/><path d="M6 18H34V38H6Z" fill="#d6a63c"/><circle cx="20" cy="27" r="4" fill="#26323a"/></svg><div class="slots" dir="${q.dir}" role="status" aria-label="جای جواب">${q.ans.map(()=>'<b></b>').join('')}</div>${print?'':`<div class="keys" dir="${q.dir}" style="--c:${dg?5:Math.min(6,n)}">${q.keys.map((c,i)=>`<button data-o="${i}">${c}</button>`).join('')}</div><button class="bk" data-back>پاک کردن آخری</button>`}</div>`}
   if(k==='rhythm')h+=`<div class="rhy"><button class="btn" data-play>پخش ضرب</button><div class="lamp" aria-hidden="true">${[...q.pt].map(()=>'<b></b>').join('')}</div></div><div class="ops">${q.opts.map((o,i)=>`<button class="op" data-o="${i}" aria-label="الگوی ${fa(i+1)}: ${[...o].map(c=>c==='1'?'ضربه':'سکوت').join('، ')}"><i class="no">${fa(i+1)}</i>${dotsOf(o)}</button>`).join('')}</div>`;
   if(k==='pin')h+=pinMap(q)+`<div class="ops">${q.P.map((p,i)=>op(`سنجاق ${fa(i+1)}`,i)).join('')}</div>`;
   if(k==='order')h+=`<ol class="line ${q.sk||''}" style="--n:${q.opts.length}">${q.opts.map((_,i)=>`<li><i class="no">${fa(i+1)}</i><span></span></li>`).join('')}</ol><div class="ops ${q.ia?'pic':''}">${q.opts.map((o,i)=>op(o,i,q.ia?`<span class="oa">${q.ia(i)}</span>`:'').replace(/<i class="no">.*?<\/i>/,'')).join('')}</div>`;
@@ -174,6 +181,15 @@ function wireQ(el,q,mem,won,solved){
     const draw=()=>{B.forEach(b=>{const i=+b.dataset.o,on=w.includes(i);b.classList.toggle('v',on);b.disabled=on});L.forEach((l,j)=>{const t=w[j]===undefined?'':q.opts[w[j]];if(k==='flag'){l.style.background=t?SW[t]:'';l.textContent=t;l.className=t==='سفید'||t==='طلایی'?'lt':''}else{$('span',l).textContent=t;l.classList.toggle('on',!!t)}});if(line)line.setAttribute('points',w.map(i=>q.pt[i].join()).join(' '))};draw();if(solved)fin(true);
     el.onclick=e=>{const b=e.target.closest('[data-o]');if(!b||b.disabled)return;const i=+b.dataset.o;
       if(i===q.ok[w.length]){say.clear();SFX.pick();w=[...w,i];mem.set(w);draw();if(w.length===q.ok.length)fin()}else no(k==='dots'?`دنبال ستارهٔ ${fa(w.length+1)} بگرد.`:`${esc(q.opts[i])} در جای ${fa(w.length+1)} نیست.`)};return}
+  if(k==='pad'){const S=$$('.slots b',el),n=q.ans.length;let busyP=false;if(solved)w=q.ok.slice();if(w.length>=n&&!solved)w=[];
+    const draw=()=>S.forEach((s,i)=>{s.textContent=w[i]===undefined?'':q.keys[w[i]];s.className=i===w.length?'now':w[i]===undefined?'':'on'});draw();if(solved)fin(true);
+    let turn=0;const sp=$('.wheel .in',el);
+    el.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled||busyP)return;
+      if('w'in b.dataset){SFX.tap();turn+=+b.dataset.w;sp.style.transform=`rotate(${turn*30}deg)`;$$('text',sp).forEach(t=>{t.style.transform=`rotate(${-turn*30}deg)`});return}
+      if('flip'in b.dataset){SFX.hop();const on=$('.calc',el).classList.toggle('up');b.setAttribute('aria-pressed',on);b.textContent=on?'برگردان':'وارونه کن';return}
+      if('back'in b.dataset){SFX.tap();w=w.slice(0,-1);mem.set(w);say.clear();return draw()}
+      if(!('o'in b.dataset))return;say.clear();SFX.pick();w=[...w,+b.dataset.o];mem.set(w);draw();
+      if(w.length===n){if(w.every((x,i)=>q.keys[x]===q.ans[i]))return fin();no('گاوصندوق باز نشد. دوباره رمز را بررسی کن.');busyP=true;w=[];mem.set(w);setTimeout(()=>{busyP=false;draw()},800)}};return}
   if(k==='multi'||k==='cells'){if(solved)w=q.ok.slice();const draw=()=>B.forEach(b=>{const on=w.includes(+b.dataset.o);b.classList.toggle('v',on);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});draw();if(solved)fin(true);
     el.onclick=e=>{const b=e.target.closest('[data-o]');if(b&&!b.disabled){say.clear();SFX.tap();const i=+b.dataset.o;w=w.includes(i)?w.filter(x=>x!==i):[...w,i];mem.set(w);draw()}
       if(e.target.closest('[data-r]')){w=[];mem.set(w);say.clear();draw()}
@@ -251,7 +267,7 @@ const touch=()=>{D.ready=false;save()};
 
 /* ===== چاپ و فایل ===== */
 function printHTML(){const m=mission();let h=`<section class="sheet">${mapOf(m,{codes:m.items.map(q=>q.c)})}<p>از روی خط‌چین ببر. کد هر تکه باید روی همان تکه بماند.</p></section>`;
-  if(D.cards)m.items.forEach((q,i)=>{const Q=m.theme>2?makeQ(m.theme,m.age,q.q):null,ok=Q&&['choice','match','order','multi','pin'].includes(Q.kind);h+=`<section class="sheet two"><h2>کارت ${fa(i+1)}</h2>${ok?`<article class="pcard">${qHTML(Q,{print:true})}</article>`:''}<article class="pcard">${puzzleHTML(cardOf(m,i),{print:true})}</article></section>`});return h}
+  if(D.cards)m.items.forEach((q,i)=>{const Q=m.theme>2?makeQ(m.theme,m.age,q.q):null,ok=Q&&['choice','match','order','multi','pin','pad'].includes(Q.kind)&&!Q.wh;h+=`<section class="sheet two"><h2>کارت ${fa(i+1)}</h2>${ok?`<article class="pcard">${qHTML(Q,{print:true})}</article>`:''}<article class="pcard">${puzzleHTML(cardOf(m,i),{print:true})}</article></section>`});return h}
 async function dl(kind){let d=null;try{d=await Promise.race([claude.use('downloads'),new Promise(r=>setTimeout(r,8000))])}catch(e){}
   if(!d)return toast('اینجا گرفتن فایل ممکن نیست. از بخش «چاپگر ندارم» استفاده کن.');
   try{if(kind==='html'){const doc=`<!DOCTYPE html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>نقشهٔ گنج</title><style>${$('#css').textContent}body{background:#fff;overflow:auto}#print{display:block}</style><body data-t="${document.body.dataset.t}"><div id="print">${printHTML()}</div><script>onload=()=>document.fonts.ready.then(()=>print())<\/script></body></html>`;await d.save({filename:'naghshe-ganj.html',data:doc})}

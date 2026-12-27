@@ -101,7 +101,7 @@ const bankOf=t=>BANK[t-3];
 function makeQ(theme,age,[tp,v]){
   const B=bankOf(theme);if(!B)return null;
   if(v>=32){const s=(SPECIAL[B.id]||[])[v-32];if(!s||!s.a.includes(age))return null;return s.tp===tp?prep(s,theme*100+v):null}
-  const T=B.topics[tp];if(!T||v>7)return null;const[name,pre,E]=T,r=rng(theme*7919+tp*331+v*37+age*3);
+  const T=B.topics[tp];if(!T||v>7||!T[2][v%6])return null;const[name,pre,E]=T,r=rng(theme*7919+tp*331+v*37+age*3);
   const short=e=>e[0];
   if(v>=6){if(age<2)return null;const k=age===2?4:5,set=shuffle(r,E).slice(0,k),col=v===6?1+(age>2):2+(age>2);
     const R=shuffle(r,set.map((_,i)=>i));
