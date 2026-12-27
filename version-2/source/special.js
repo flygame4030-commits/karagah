@@ -146,7 +146,7 @@ function prep(s,seed){
   const mixUp=n=>{const id=Array.from({length:n},(_,i)=>i);let o,t=0;do o=shuffle(r,id);while(o.every((x,i)=>x===i)&&++t<9);return o};
   if(s.k==='choice'){q.opts=s.opts;q.a=s.a1;q.clues=s.cl;q.art=s.art;q.oa=s.oa}
   if(s.k==='pin'){q.a=s.a1;q.P=s.P;q.map=s.map}
-  if(s.k==='order'){const o=mixUp(s.it.length);q.opts=o.map(i=>s.it[i]);q.ok=s.it.map((_,i)=>o.indexOf(i));q.ia=s.ia&&(i=>s.ia(o[i]));q.sk=s.sk;q.hints??=[`اول «${s.it[0]}» است.`,`آخر «${s.it[s.it.length-1]}» است.`,`دوم «${s.it[1]}» است.`]}
+  if(s.k==='order'){q.clues=s.cl;const o=mixUp(s.it.length);q.opts=o.map(i=>s.it[i]);q.ok=s.it.map((_,i)=>o.indexOf(i));q.ia=s.ia&&(i=>s.ia(o[i]));q.sk=s.sk;q.hints??=[`اول «${s.it[0]}» است.`,`آخر «${s.it[s.it.length-1]}» است.`,`دوم «${s.it[1]}» است.`]}
   if(s.k==='match'){const o=mixUp(s.pr.length);q.L=s.pr.map(p=>p[0]);q.R=o.map(i=>s.pr[i][1]);q.ok=s.pr.map((_,i)=>o.indexOf(i));q.la=s.la;q.hints??=['اول سراغ موردی برو که مطمئنی.',`«${s.pr[0][0]}» با «${s.pr[0][1]}» جور است.`,`«${s.pr[2][0]}» با «${s.pr[2][1]}» جور است.`]}
   if(s.k==='multi'){const A=[...s.ok,...s.no],o=mixUp(A.length);q.opts=o.map(i=>A[i]);q.ok=o.map((i,k)=>i<s.ok.length?k:-1).filter(k=>k>=0);q.hints??=[`${fa(s.ok.length)} مورد درست است.`,`«${s.ok[0]}» لازم است.`,`«${s.no[0]}» لازم نیست.`]}
   if(s.k==='mix'){q.c=s.c;q.pots=[['قرمز','#c9302c'],['زرد','#f2c12e'],['آبی','#2b62ad'],['سفید','#fbfaf4']];q.ok=s.ok.map(n=>q.pots.findIndex(p=>p[0]===n));q.ask=`با کدام دو رنگ می‌توانی ${s.c[0]} بسازی؟`;q.hints=['سه رنگ اصلی نقاشی قرمز، زرد و آبی هستند.','سفید فقط رنگ را روشن‌تر می‌کند.',`یکی از رنگ‌ها ${s.ok[0]} است.`]}

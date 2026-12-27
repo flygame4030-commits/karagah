@@ -117,11 +117,13 @@ function makeQ(theme,age,[tp,v]){
   return{kind:'choice',topic:tp,ask:age===2?`${pre} هر دو ویژگی را دارد؟`:`${pre} ${e[1+age]}؟`,clues:age===2?[e[2]+'.',e[3]+'.']:null,opts:opts.map(short),a,
     hints:[`${pre} ${e[age===0?2:1]}؟ همان جواب است.`,`جواب «${opts[wrong[0]][0]}» نیست.`,`حرف اول جواب «${e[0][0]}» است.`],fact:`${e[0]} ${e[age===2?1:3]}.`};
 }
+/* تم‌هایی که سؤال تازه‌شان فقط از بازی‌های ویژه می‌آید. سؤال‌های بانک این تم‌ها فقط برای لینک‌های قبلی مانده‌اند. */
+const NOBANK=['crime'],oldQ=(theme,q)=>theme>2&&NOBANK.includes(bankOf(theme).id)&&q[1]<32;
 const topicsOf=(theme,mask)=>{const n=bankOf(theme).topics.length,a=[];for(let i=0;i<n;i++)if(!mask||mask>>i&1)a.push(i);return a};
 /* همهٔ شناسه‌های ممکن برای تم، سن و زیرموضوع‌ها */
 function allQ(theme,age,mask){const T=topicsOf(theme,mask),o=[];
   (SPECIAL[bankOf(theme).id]||[]).forEach((s,i)=>{if(s.a.includes(age)&&T.includes(s.tp))o.push([s.tp,32+i])});
-  for(const t of T)for(let v=0;v<(age<2?6:8);v++)o.push([t,v]);return o}
+  if(!NOBANK.includes(bankOf(theme).id))for(const t of T)for(let v=0;v<(age<2?6:8);v++)o.push([t,v]);return o}
 /* انتخاب سؤال تازه که در مأموریت تکرار نشده باشد */
 function newQ(theme,age,mask,used,rnd=Math.random){
   const key=q=>q.join(),U=new Set(used.map(key)),A=allQ(theme,age,mask).filter(q=>!U.has(key(q))),T=topicsOf(theme,mask);

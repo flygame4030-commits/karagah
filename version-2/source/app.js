@@ -228,7 +228,7 @@ const treIdeas=['زیر تخت','پشت پرده','داخل سبد اسباب‌
 const keyOf=q=>q.cu?'cu:'+q.u:D.venue+':'+q.p;
 /* نوع معما و سؤال تم برای کارت‌هایی که هنوز ندارند */
 function defaults(){const t=[0,3,2,1,4,0],e=[0,2,3,1,4,0];D.items.forEach((q,i)=>{const T=typesFor(spotOf(q).w||'xx');if(q.t<0)q.t=D.age===0?e[i]:t[i];if(!T.includes(q.t))q.t=T[i%T.length]});
-  if(D.theme>2){const used=[];D.items.forEach(q=>{const ok=q.q&&q.th===D.theme&&q.ag===D.age&&makeQ(D.theme,D.age,q.q)&&topicsOf(D.theme,D.mask).includes(q.q[0])&&!used.some(u=>u.join()===q.q.join());if(!ok){q.q=newQ(D.theme,D.age,D.mask,used);q.th=D.theme;q.ag=D.age}used.push(q.q)})}else D.items.forEach(q=>q.q=[0,0])}
+  if(D.theme>2){const used=[];D.items.forEach(q=>{const ok=q.q&&(D.ready||!oldQ(D.theme,q.q))&&q.th===D.theme&&q.ag===D.age&&makeQ(D.theme,D.age,q.q)&&topicsOf(D.theme,D.mask).includes(q.q[0])&&!used.some(u=>u.join()===q.q.join());if(!ok){q.q=newQ(D.theme,D.age,D.mask,used);q.th=D.theme;q.ag=D.age}used.push(q.q)})}else D.items.forEach(q=>q.q=[0,0])}
 const warnPrint=()=>D.printed&&D.printed!==sigOf(D)?`<p class="alert">بعد از چاپ، تعداد یا ترتیب مخفیگاه‌ها را عوض کرده‌ای. نقشه را دوباره چاپ کن تا کدها جور باشند.</p>`:'';
 const themeTile=(i,small)=>{const T=THEMES[i];return`<button class="tt f-${T.id} ${D.theme===i?'on':''} ${small?'sm':''}" data-theme="${i}" aria-pressed="${D.theme===i}"><span class="tm">${themeMap(i,3,{label:'نقشهٔ '+T.name})}</span><b>${T.name}</b><small>${T.sub}</small></button>`};
 const stepBody=[0,
