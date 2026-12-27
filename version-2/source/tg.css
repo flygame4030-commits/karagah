@@ -1,4 +1,4 @@
-/* ===== کانال بازی رباتی ===== */
+/* ===== کانال گیم ربوتو ===== */
 .robo{display:block}.tge{animation:tge 4s infinite}@keyframes tge{0%,94%{opacity:1}96%,98%{opacity:.1}}.tgl{animation:tgl 1.6s steps(2) infinite}@keyframes tgl{50%{opacity:.35}}
 .tgc{--n:8px;clip-path:polygon(0 var(--n),var(--n) var(--n),var(--n) 0,calc(100% - var(--n)) 0,calc(100% - var(--n)) var(--n),100% var(--n),100% calc(100% - var(--n)),calc(100% - var(--n)) calc(100% - var(--n)),calc(100% - var(--n)) 100%,var(--n) 100%,var(--n) calc(100% - var(--n)),0 calc(100% - var(--n)));background:#17324a;color:#fff}
 .tgc{display:flex;align-items:center;gap:22px;width:100%;max-width:620px;padding:20px 26px;text-align:start;position:relative;z-index:2}.tgc .robo{width:112px;flex:none}.tgc b{display:block;font-size:1.35rem;line-height:1.5;color:#ffc93c}.tgc p{margin:2px 0 12px;line-height:1.8}
