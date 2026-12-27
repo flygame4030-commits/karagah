@@ -11,13 +11,13 @@ for s,u in(('arabic',AR),('latin',LA)):
   add('Vazir',glob.glob(fd+'/vazir-var/vazirmatn-%s-wght-normal.woff2'%s)[0],'100 900',u)
 for n,p,w in FONTS:add(n,glob.glob(fd+'/fontsource-%s-6.0.0.tgz/package/files/%s-arabic-%d-normal.woff2'%(p,p,w))[0],'400 900',AR)
 r=lambda f:open(os.path.join(here,f),encoding='utf8').read()
-JS=['engine.js','art.js','geo.js','bank1.js','bank2.js','places.js','engine2.js','special.js','icons.js','spots.js','props.js','themes.js','desk.js','app.js']
+JS=['engine.js','art.js','geo.js','bank1.js','bank2.js','places.js','engine2.js','special.js','icons.js','spots.js','props.js','themes.js','desk.js','guide.js','app.js']
 html='''<!DOCTYPE html>
 <html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>کارآگاه نقشهٔ گمشده</title>
 <meta name="claude:search" content="A Persian, right-to-left treasure hunt game for families. One player builds a mission: a place (home, garden, school, office, amusement park or a custom place), hiding spots, one of ten illustrated themes or three classic worlds, puzzles, a printable cut-up map and a secret message. The other opens the mission link, answers theme questions, solves puzzles, enters codes found on paper pieces and completes the map. Also solo practice, a puzzle of the day, badges and a notebook. Detective game, scavenger hunt, escape room.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#4a2f1e">
 <!-- Fonts (SIL Open Font License 1.1): Vazirmatn, Katibeh, Lalezar, Changa, Reem Kufi, Markazi Text, Mirza, El Messiri, Handjet, Marhey, Gulzar, Aref Ruqaa, Lemonada. Map outlines: Natural Earth (public domain). -->
-<style id="css">'''+faces+re.sub(r'/\*.*?\*/','',r('style.css')+r('themes.css'),flags=re.S)+'''</style></head><body data-t="core" data-on="desk">
+<style id="css">'''+faces+re.sub(r'/\*.*?\*/','',r('style.css')+r('themes.css')+r('guide.css'),flags=re.S)+'''</style></head><body data-t="core" data-on="desk">
 <div id="bg"></div><div id="top"></div><main id="app"></main><div id="nosave" hidden>در این مرورگر پیشرفت ذخیره نمی‌شود. بازی کار می‌کند، ولی صفحه را نبند.</div>
 <div id="print"></div><canvas id="fx" hidden></canvas><dialog id="dlg"></dialog><div id="toast" role="status"></div>
 <script>{

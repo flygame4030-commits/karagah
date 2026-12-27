@@ -46,7 +46,7 @@ function dress(){
   document.body.dataset.t=t===null?'core':t<3?'classic':THEMES[t].id;document.body.dataset.on=table?'desk':'theme';
   document.body.classList.toggle('calm',calm());document.documentElement.style.fontSize=[100,115,132][S.size]+'%';
   const inM=['story','play','win'].includes(view)&&M;
-  $('#top').innerHTML=view==='home'?`<span></span><button data-mute aria-label="${S.mute?'وصل کردن صدا':'قطع صدا'}">${S.mute?icon.mute:icon.on}</button>`:`<button data-menu aria-label="منوی بازی">${icon.menu}</button><button data-mute aria-label="${S.mute?'وصل کردن صدا':'قطع صدا'}">${S.mute?icon.mute:icon.on}</button>`;
+  $('#top').innerHTML=view==='home'?`<button data-guide class="gbtn">${S.seen?'راهنما':'اولین بار است؟ راهنما'}</button><button data-mute aria-label="${S.mute?'وصل کردن صدا':'قطع صدا'}">${S.mute?icon.mute:icon.on}</button>`:`<button data-menu aria-label="منوی بازی">${icon.menu}</button><span class="tl"><button data-guide aria-label="راهنمای این صفحه"><b>؟</b></button><button data-mute aria-label="${S.mute?'وصل کردن صدا':'قطع صدا'}">${S.mute?icon.mute:icon.on}</button></span>`;
   $('#nosave').hidden=canSave;
 }
 function toast(t){const e=$('#toast');e.textContent=t;e.className='on';clearTimeout(toast.t);toast.t=setTimeout(()=>e.className='',3800)}
@@ -71,6 +71,10 @@ addEventListener('popstate',e=>{const s=e.state;shut();if(!s){if(!fromHash()){vi
   view=s.v;paint()});
 addEventListener('hashchange',()=>{if(!history.state)fromHash()});
 
+/* ===== راهنما ===== */
+const guideBox=h=>{const d=ask(h,[],'guide');$$('[data-gx]',d).forEach(b=>b.onclick=()=>{SFX.tap();shut()});return d};
+function openGuide(){if(view==='home'){S.seen=1;save();dress();return guideFull('maker')}guideHere()}
+
 /* ===== ریست ===== */
 function wipePart(){const k=P.step,key=k+(stageOf()==='q'?'q':'p');delete P.w[key];delete P.w[key+'f'];delete P.h[key];delete P.s[key];save();paint();toast('این معما از نو شروع شد.')}
 function wipeMission(){const t=P.t;Object.keys(P).forEach(k=>delete P[k]);Object.assign(P,newP(),{t,begun:true});save();go('play');toast('مأموریت از اول شروع شد. لینک و کدها همان قبلی‌اند.')}
@@ -80,8 +84,8 @@ function resetMenu(){
   if(M&&view!=='design')o.push(['این مأموریت از نو',()=>ask(`<h2>مأموریت از اول شروع شود؟</h2><p>جواب‌های حل‌شده، تکه‌های روشن و راهنماهای بازشدهٔ همین مأموریت پاک می‌شوند. لینک، کدها و نقشهٔ چاپ‌شده عوض نمی‌شوند.</p>`,[['نه، ادامه می‌دهم'],['بله، از اول',wipeMission,'warn']]),'alt']);
   o.push(['پاک کردن همه‌چیز',wipeAll,'alt'],['برگشت']);ask('<h2>ریست</h2><p>کدام را می‌خواهی از نو شروع کنی؟</p>',o)}
 function menu(){const inM=['play','win','story'].includes(view);
-  const d=ask(`<h2>منوی بازی</h2><div class="mlist"><button class="mi" data-m="go">${icon.play}<span>ادامه</span></button><button class="mi" data-m="reset">${icon.reset}<span>ریست</span></button><button class="mi" data-m="sound">${S.mute?icon.mute:icon.on}<span>${S.mute?'وصل کردن صدا':'قطع صدا'}</span></button><button class="mi" data-m="note">${icon.note}<span>دفترچه</span></button><button class="mi" data-m="desk">${icon.desk}<span>میز کارآگاه</span></button></div>`);
-  $$('[data-m]',d).forEach(b=>b.onclick=()=>{SFX.tap();shut();({go(){},reset:resetMenu,sound(){S.mute=!S.mute;save();dress()},note:notebook,desk:()=>go('home')})[b.dataset.m]()})}
+  const d=ask(`<h2>منوی بازی</h2><div class="mlist"><button class="mi" data-m="go">${icon.play}<span>ادامه</span></button><button class="mi" data-m="reset">${icon.reset}<span>ریست</span></button><button class="mi" data-m="sound">${S.mute?icon.mute:icon.on}<span>${S.mute?'وصل کردن صدا':'قطع صدا'}</span></button><button class="mi" data-m="note">${icon.note}<span>دفترچه</span></button><button class="mi" data-m="guide"><b class="miq">؟</b><span>راهنما</span></button><button class="mi" data-m="desk">${icon.desk}<span>میز کارآگاه</span></button></div>`);
+  $$('[data-m]',d).forEach(b=>b.onclick=()=>{SFX.tap();shut();({go(){},reset:resetMenu,sound(){S.mute=!S.mute;save();dress()},note:notebook,guide:()=>guideFull(...hereNow().slice(2)),desk:()=>go('home')})[b.dataset.m]()})}
 function notebook(){const d=ask(`<h2>دفترچهٔ کارآگاه</h2><label class="sr" for="nt">یادداشت‌ها</label><textarea id="nt" class="lined" rows="9" placeholder="سرنخ‌هایت را اینجا بنویس. خودش ذخیره می‌شود.">${esc(S.notes)}</textarea><p class="note">اسم واقعی، آدرس یا شماره تلفن ننویس. این یادداشت فقط روی همین دستگاه می‌ماند.</p>`,[['بستن دفترچه']],'book');$('#nt',d).oninput=e=>{S.notes=e.target.value.slice(0,6000);save()}}
 
 /* ===== رمز تصویری طراح ===== */
@@ -364,7 +368,7 @@ function party(){if(calm())return;const c=$('#fx'),x=c.getContext('2d');c.width=
   const f=t=>{x.clearRect(0,0,c.width,c.height);if(t-t0>8000||view!=='win'){c.hidden=true;return}for(const p of A){p.y+=p.v;p.x+=Math.sin(p.y/40);p.r+=p.w;if(p.y>c.height&&t-t0<5000)p.y=-20;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66);x.restore()}requestAnimationFrame(f)};requestAnimationFrame(f)}
 
 /* ===== رویدادها ===== */
-$('#top').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('mute'in b.dataset){S.mute=!S.mute;save();dress();SFX.pick()}else{SFX.tap();menu()}});
+$('#top').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('mute'in b.dataset){S.mute=!S.mute;save();dress();SFX.pick()}else{SFX.tap();'guide'in b.dataset?openGuide():menu()}});
 $('#app').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset,has=k=>k in d;
   if(b.closest('#pz'))return;if(!has('hint'))SFX.tap();
