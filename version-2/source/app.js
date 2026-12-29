@@ -291,7 +291,7 @@ const deskItem=(k,label,sub,act,pos)=>`<button class="it i-${k}" data-go="${act}
 /* مأموریت و پیش‌نویس‌هایی که در پرونده‌ها دیده می‌شوند */
 const caseList=()=>Object.entries(S.missions).map(([c,p])=>[c,p,decodeAny(c)]).filter(x=>x[2]).sort((a,b)=>(b[1].t||0)-(a[1].t||0));
 const V={
- home:()=>{const m=S.cur&&S.missions[S.cur],on=m&&m.begun&&!m.done&&decodeAny(S.cur);return`<header class="name"><h1>کارآگاه نقشهٔ گمشده</h1><p>یک نفر گنج را پنهان می‌کند، یک نفر ردش را می‌گیرد.</p></header><div class="desk">
+ home:()=>{const m=S.cur&&S.missions[S.cur],on=m&&m.begun&&!m.done&&decodeAny(S.cur);return`<header class="name"><small class="fam">کارآگاه نقشهٔ گمشده</small><h1>پروندهٔ سری</h1><p>یک نفر گنج را پنهان می‌کند، یک نفر ردش را می‌گیرد.</p><a class="agel" href="https://flygame4030-commits.github.io/karagah/age/"${framed?' target="_blank" rel="noopener"':''}>مناسب ۱۱ سال به بالا <u>سن دیگری داری؟</u></a></header><div class="desk">
   ${deskItem('map','طراح معما هستم','مأموریت تازه می‌سازم','new','')}${deskItem('env','کارآگاه هستم','پاکت مأموریت را باز می‌کنم','enter','')}${deskItem('files','پرونده‌های من',Object.keys(S.missions).length+S.drafts.length?fa(caseList().length+S.drafts.length)+' پرونده':'','cases','')}${deskItem('cal','معمای امروز',S.days[today()]?'حل شد!':'هر روز یکی','daily','')}${deskItem('spin','غافلگیرم کن','','surprise','')}${deskItem('train','تمرین تک‌نفره','','practice','')}${deskItem('album','آلبوم نشان‌ها','','album','')}${deskItem('note','دفترچه','','note','')}${deskItem('key','تنظیمات','','settings','')}<button class="it i-robo" data-base>${robo()}<span class="lb"><b>پایگاه ربات</b><small>تلگرام و بله</small></span></button>
   ${on?`<button class="memo" data-go="resume"><b>ادامهٔ مأموریت</b><small>${esc(missionName(on))}، ${fa(pct(on,m))}٪</small></button>`:''}</div>`},
  enter:()=>`<h1 class="ttl">پاکت مأموریت را باز کن</h1><div class="slip enter"><div class="envb">${DESK.env()}</div><div><label for="mcode">لینک یا کد مأموریت را اینجا بچسبان</label><textarea id="mcode" rows="4" dir="ltr" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea><p class="say" id="cerr" aria-live="polite"></p><div class="row"><button class="btn" data-open>باز کردن مأموریت</button></div></div></div>`,
@@ -426,7 +426,7 @@ $('#app').addEventListener('click',e=>{
   if(has('dl'))return dl(d.dl);
   if(has('hid')){const i=+d.hid;D.hid=D.hid.includes(i)?D.hid.filter(x=>x!==i):[...D.hid,i];save();return redraw()}
   if(has('copy')){const t=$('#'+d.copy);return copy(t.value,t)}
-  if(has('share'))return navigator.share({title:'کارآگاه نقشهٔ گمشده',text:'یک مأموریت کارآگاهی برای تو!',url:$('#lnk').value}).catch(()=>{});
+  if(has('share'))return navigator.share({title:'پروندهٔ سری',text:'یک مأموریت کارآگاهی برای تو!',url:$('#lnk').value}).catch(()=>{});
   if(has('here')){const c=$('#cod').value;return ask('<h2>نوبت کارآگاه</h2><p>دستگاه را به کارآگاه بده. وقتی آماده بود، دکمه را بزند.</p>',[['من کارآگاهم، شروع کن',()=>openMission(c)],['هنوز نه']])}
   if(has('back'))return toStep(D.step-1);if(has('next'))return toStep(D.step+1);if(has('step'))return toStep(+d.step)
 });

@@ -158,3 +158,7 @@ dialog h2{margin:0 0 4px;font:400 2rem/1.2 Katibeh,Vazir}dialog p{margin:6px 0}.
 .pcard .safe{background:none;color:#111;border:1px solid #444}.pcard .slots b{background:#fff;border:1px solid #444}.pcard .calc,.pcard .ctab span,.pcard .cphone span{background:#fff;color:#111;border:1px solid #444}.pcard .cphone i{color:#111}
 @media(max-width:480px){.cbox>.cstrip:not(.al){gap:3px}.cbox>.cstrip:not(.al) span{min-width:36px;padding-inline:5px}}
 @media(prefers-reduced-motion:reduce){.calc,.wheel .in,.wheel text,.lk0 .sh{transition:none}}
+
+/* نام مجموعه و برچسب سن */
+.fam{display:block;font-size:clamp(1rem,2.4vw,1.35rem);line-height:1.5;color:#f6e3b4;text-shadow:0 1px 4px #000}
+.agel{display:table;margin:8px auto 0;padding:6px 16px;min-height:44px;border:2px solid #f3d48b;border-radius:6px;background:#7d1f1a;color:#fff3d4;font-weight:800;font-size:1rem;line-height:1.9;text-decoration:none}.agel u{margin-inline-start:8px;font-weight:500}

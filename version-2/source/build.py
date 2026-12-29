@@ -13,7 +13,8 @@ for n,p,w in FONTS:add(n,glob.glob(fd+'/fontsource-%s-6.0.0.tgz/package/files/%s
 r=lambda f:open(os.path.join(here,f),encoding='utf8').read()
 JS=['engine.js','art.js','geo.js','bank1.js','bank2.js','places.js','engine2.js','special.js','crime.js','icons.js','spots.js','props.js','themes.js','desk.js','tg.js','guide.js','app.js']
 html='''<!DOCTYPE html>
-<html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>کارآگاه نقشهٔ گمشده</title>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>پروندهٔ سری | کارآگاه نقشهٔ گمشده</title>
+<meta property="og:title" content="پروندهٔ سری، ۱۱ سال به بالا"><meta property="og:description" content="بازی کارآگاهی و معمایی برای نوجوان‌ها و بزرگ‌ترها، ۱۱ سال به بالا. رایگان و بدون ثبت‌نام.">
 <meta name="claude:search" content="A Persian, right-to-left treasure hunt game for families. One player builds a mission: a place (home, garden, school, office, amusement park or a custom place), hiding spots, one of ten illustrated themes or three classic worlds, puzzles, a printable cut-up map and a secret message. The other opens the mission link, answers theme questions, solves puzzles, enters codes found on paper pieces and completes the map. Also solo practice, a puzzle of the day, badges and a notebook. Detective game, scavenger hunt, escape room.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#4a2f1e">
 <!-- Fonts (SIL Open Font License 1.1): Vazirmatn, Katibeh, Lalezar, Changa, Reem Kufi, Markazi Text, Mirza, El Messiri, Handjet, Marhey, Gulzar, Aref Ruqaa, Lemonada. Map outlines: Natural Earth (public domain). -->
