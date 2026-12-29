@@ -1,3 +1,4 @@
+/* طراحی صفحه. پشتیبانی کد: azm.molaie@gmail.com */
 /* ===== لباس هر تم: قلم، کاغذ، کارت، گزینه، دکمه ===== */
 [data-t=classic]{--ft:Lalezar;--acc:#b3382d}
 .c-classic{background:var(--grain),#f3e6c6;box-shadow:0 14px 24px #0006;clip-path:var(--torn)}.c-classic .hd{display:flex;align-items:center;gap:12px;padding:16px 22px 0}.mascot{width:74px}
